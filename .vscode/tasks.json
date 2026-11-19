@@ -1,0 +1,73 @@
+{
+  // Tareas de VS Code para el Sistema de Gestión de Objetos Perdidos.
+  // Uso: Ctrl+Shift+P -> "Tasks: Run Task" -> elegir una tarea.
+  // "Iniciar sistema" (Ctrl+Shift+B) levanta backend y frontend a la vez.
+  // Requiere que el servicio MySQL84 esté corriendo y la base importada.
+  "version": "2.0.0",
+  "options": {
+    "shell": {
+      "executable": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
+    }
+  },
+  "tasks": [
+    {
+      "label": "Iniciar sistema",
+      "dependsOn": ["Backend (FastAPI)", "Frontend (Vite)"],
+      "dependsOrder": "parallel",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend (FastAPI)",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000 --reload",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "servidores" },
+      "problemMatcher": {
+        "owner": "uvicorn",
+        "pattern": { "regexp": "^__nunca__$" },
+        "background": {
+          "activesBegin": ".",
+          "beginsPattern": "Will watch for changes|Started server process",
+          "endsPattern": "Application startup complete"
+        }
+      }
+    },
+    {
+      "label": "Frontend (Vite)",
+      "type": "shell",
+      "command": "npm.cmd run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "servidores" },
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": { "regexp": "^__nunca__$" },
+        "background": {
+          "activesBegin": ".",
+          "beginsPattern": "VITE|vite",
+          "endsPattern": "ready in|Local"
+        }
+      }
+    },
+    {
+      "label": "Importar dump en MySQL",
+      "detail": "Borra y recrea la base objetos_perdidos desde db/dump_final.sql (pide la contraseña de root)",
+      "type": "shell",
+      "command": "& 'C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysql.exe' -u root -p --default-character-set=utf8mb4 -e 'source dump_final.sql'; if ($LASTEXITCODE -eq 0) { 'Base importada correctamente.' }",
+      "options": { "cwd": "${workspaceFolder}/db" },
+      "presentation": { "panel": "dedicated", "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Instalar dependencias (equipo nuevo)",
+      "detail": "Crea backend/.venv e instala requirements.txt; instala node_modules del frontend",
+      "type": "shell",
+      "command": "Set-Location backend; if (-not (Test-Path .venv)) { python -m venv .venv }; .\\.venv\\Scripts\\pip.exe install -r requirements.txt; Set-Location ..\\frontend; npm.cmd install",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

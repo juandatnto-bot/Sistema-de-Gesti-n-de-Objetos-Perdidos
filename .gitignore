@@ -1,0 +1,10 @@
+# Credenciales reales (solo se versiona .env.example)
+.env
+
+# Python
+backend/.venv/
+__pycache__/
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
