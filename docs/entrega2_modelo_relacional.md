@@ -86,6 +86,20 @@ estado_reporte → objeto → rasgo_oculto → historial_estado → reclamacion 
 respuesta_rasgo → entrega → reporte_perdida → coincidencia → disposicion_final →
 donacion → destruccion → entrega_autoridad.
 
+### 2.1 Diagrama del esquema relacional
+
+![Esquema relacional con sus restricciones de integridad referencial](diagramas/modelo_relacional.svg)
+
+Archivos: [`diagramas/modelo_relacional.svg`](diagramas/modelo_relacional.svg)
+(vectorial) y [`diagramas/modelo_relacional.png`](diagramas/modelo_relacional.png)
+(imagen para insertar en Word o PDF).
+
+Cada relación aparece como una fila de celdas, en el orden de creación. La
+clave primaria va subrayada y sombreada. Cada flecha sale de una clave foránea
+y llega a la clave que referencia; el color identifica la tabla referenciada.
+Las claves foráneas compuestas, `(id_reclamacion, id_objeto)` y
+`(id_objeto, numero_rasgo)`, se marcan con una barra que une sus columnas.
+
 ---
 
 ## 3. Tablas: atributos, claves y regla de conversión

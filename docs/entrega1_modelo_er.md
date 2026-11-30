@@ -370,12 +370,39 @@ una vista (`v_catalogo_publico`).
 
 ---
 
-## 9. Diagrama ER (borrador en Mermaid)
+## 9. Diagrama ER
 
-> Borrador de apoyo. El diagrama final en la notación de clase (rectángulos,
-> rombos para relaciones, doble rectángulo para entidades débiles, doble rombo
-> para relaciones identificadoras, círculos "d"/"o" para especializaciones) lo
-> dibuja el grupo.
+### 9.1 Diagrama EER en la notación de clase
+
+![Diagrama EER del Sistema de Gestión de Objetos Perdidos](diagramas/modelo_er.svg)
+
+Archivos: [`diagramas/modelo_er.svg`](diagramas/modelo_er.svg) (vectorial) y
+[`diagramas/modelo_er.png`](diagramas/modelo_er.png) (imagen para insertar en
+Word o PDF).
+
+Convenciones del diagrama:
+
+| Símbolo | Significado |
+|---|---|
+| Rectángulo | Entidad fuerte |
+| Doble rectángulo | Entidad débil (RASGO_OCULTO, HISTORIAL_ESTADO) |
+| Rombo | Relación |
+| Doble rombo | Relación identificadora (posee_rasgo, tiene_historial) |
+| Rectángulo con rombo dentro | Entidad asociativa (COINCIDENCIA, la relación coincide_con) |
+| Óvalo | Atributo; subrayado = clave; subrayado punteado = clave parcial |
+| Óvalo punteado | Atributo derivado (dias_sin_reclamar) |
+| Óvalos colgando de otro óvalo | Atributo compuesto (documento, nombre) |
+| Círculo "o" / "d" | Especialización solapada / disyunta; el símbolo ⊂ en la línea apunta a la subclase |
+| Línea doble | Participación total (mínimo 1) |
+| (mín, máx) | Cardinalidad, escrita junto a la entidad a la que se refiere (§4) |
+
+Las relaciones registrado_por y autoriza unen FUNCIONARIO con HISTORIAL_ESTADO y
+DISPOSICION_FINAL. Sus líneas rodean el diagrama por el borde izquierdo para no
+cruzar el resto.
+
+### 9.2 Versión textual en Mermaid
+
+> Misma estructura escrita como código, útil para editarla rápido.
 >
 > Limitaciones de Mermaid: no tiene símbolos para entidades débiles ni
 > especializaciones. Las relaciones identificadoras se señalan con línea

@@ -1,0 +1,405 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1923" height="1714" viewBox="0 0 1923 1714">
+<title>Esquema relacional — Sistema de Gestión de Objetos Perdidos</title>
+<style>
+  text { font-family: Segoe UI, Arial, Helvetica, sans-serif; fill: #1f2933; }
+  .cell { fill: #ffffff; stroke: #1f2933; stroke-width: 1.2; }
+  .pk { fill: #e8f1fb; }
+  .uline { stroke: #1f2933; stroke-width: 1.1; }
+  .fk { fill: none; stroke-width: 1.5; stroke-linejoin: round; }
+  .br { fill: none; stroke-width: 1.5; }
+  .head { fill: #1f2933; stroke: #1f2933; stroke-width: 1.2; }
+  .tname { font-size: 13px; font-weight: 700; fill: #ffffff; }
+  .tcol { font-size: 12.5px; }
+  .tfk { font-size: 8.5px; font-weight: 700; fill: #b42318; }
+  .ttitle { font-size: 22px; font-weight: 700; }
+  .tsub { font-size: 14px; fill: #52606d; }
+</style>
+<defs><marker id="a-persona" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6feb"/></marker><marker id="a-funcionario" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="a-tipo_objeto" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="a-lugar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker><marker id="a-estado_objeto" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0e7490"/></marker><marker id="a-estado_reclamacion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#be185d"/></marker><marker id="a-estado_reporte" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4d7c0f"/></marker><marker id="a-objeto" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker><marker id="a-rasgo_oculto" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a16207"/></marker><marker id="a-reclamacion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="a-reporte_perdida" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker><marker id="a-disposicion_final" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a3412"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="60" y="50" class="ttitle">Esquema relacional y restricciones de integridad referencial</text><text x="60" y="76" class="tsub">20 relaciones · clave primaria subrayada y sombreada · cada flecha va de la clave foránea a la clave que referencia (color = tabla referenciada) · corchete = clave compuesta</text><text x="60" y="1674" class="tsub">* aprobada_objeto es una columna generada: IF(id_estado = APROBADA, id_objeto, NULL), con UNIQUE (RN-12). Vista v_catalogo_publico: columnas públicas de objeto (RN-30).</text>
+<polyline points="646.8,288.0 646.8,298.0 411.0,298.0 411.0,156.0 615.6,156.0 615.6,165.0" class="fk" stroke="#1f6feb" marker-end="url(#a-persona)"/>
+<circle cx="646.8" cy="288.0" r="2.6" fill="#1f6feb"/>
+<polyline points="646.8,350.0 646.8,360.0 359.0,360.0 359.0,150.0 615.6,150.0 615.6,165.0" class="fk" stroke="#1f6feb" marker-end="url(#a-persona)"/>
+<circle cx="646.8" cy="350.0" r="2.6" fill="#1f6feb"/>
+<polyline points="682.3,776.0 682.3,786.0 242.0,786.0 242.0,384.0 636.3,384.0 636.3,393.0" class="fk" stroke="#15803d" marker-end="url(#a-tipo_objeto)"/>
+<circle cx="682.3" cy="776.0" r="2.6" fill="#15803d"/>
+<polyline points="756.8,776.0 756.8,792.0 294.0,792.0 294.0,452.0 593.0,452.0 593.0,461.0" class="fk" stroke="#7c3aed" marker-end="url(#a-lugar)"/>
+<circle cx="756.8" cy="776.0" r="2.6" fill="#7c3aed"/>
+<polyline points="838.3,776.0 838.3,798.0 307.0,798.0 307.0,520.0 658.9,520.0 658.9,529.0" class="fk" stroke="#0e7490" marker-end="url(#a-estado_objeto)"/>
+<circle cx="838.3" cy="776.0" r="2.6" fill="#0e7490"/>
+<polyline points="972.3,776.0 972.3,804.0 203.0,804.0 203.0,248.0 646.8,248.0 646.8,257.0" class="fk" stroke="#c2410c" marker-end="url(#a-funcionario)"/>
+<circle cx="972.3" cy="776.0" r="2.6" fill="#c2410c"/>
+<polyline points="651.1,862.0 651.1,872.0 424.0,872.0 424.0,736.0 604.3,736.0 604.3,745.0" class="fk" stroke="#b91c1c" marker-end="url(#a-objeto)"/>
+<circle cx="651.1" cy="862.0" r="2.6" fill="#b91c1c"/>
+<polyline points="682.3,924.0 682.3,934.0 372.0,934.0 372.0,730.0 604.3,730.0 604.3,745.0" class="fk" stroke="#b91c1c" marker-end="url(#a-objeto)"/>
+<circle cx="682.3" cy="924.0" r="2.6" fill="#b91c1c"/>
+<polyline points="901.3,924.0 901.3,940.0 255.0,940.0 255.0,514.0 658.9,514.0 658.9,529.0" class="fk" stroke="#0e7490" marker-end="url(#a-estado_objeto)"/>
+<circle cx="901.3" cy="924.0" r="2.6" fill="#0e7490"/>
+<polyline points="1003.8,924.0 1003.8,946.0 177.0,946.0 177.0,242.0 646.8,242.0 646.8,257.0" class="fk" stroke="#c2410c" marker-end="url(#a-funcionario)"/>
+<circle cx="1003.8" cy="924.0" r="2.6" fill="#c2410c"/>
+<polyline points="763.3,1010.0 763.3,1020.0 320.0,1020.0 320.0,724.0 604.3,724.0 604.3,745.0" class="fk" stroke="#b91c1c" marker-end="url(#a-objeto)"/>
+<circle cx="763.3" cy="1010.0" r="2.6" fill="#b91c1c"/>
+<polyline points="851.8,1010.0 851.8,1026.0 125.0,1026.0 125.0,144.0 615.6,144.0 615.6,165.0" class="fk" stroke="#1f6feb" marker-end="url(#a-persona)"/>
+<circle cx="851.8" cy="1010.0" r="2.6" fill="#1f6feb"/>
+<polyline points="940.3,1010.0 940.3,1032.0 268.0,1032.0 268.0,582.0 697.9,582.0 697.9,591.0" class="fk" stroke="#be185d" marker-end="url(#a-estado_reclamacion)"/>
+<circle cx="940.3" cy="1010.0" r="2.6" fill="#be185d"/>
+<polyline points="1074.3,1010.0 1074.3,1038.0 151.0,1038.0 151.0,236.0 646.8,236.0 646.8,257.0" class="fk" stroke="#c2410c" marker-end="url(#a-funcionario)"/>
+<circle cx="1074.3" cy="1010.0" r="2.6" fill="#c2410c"/>
+<line x1="692.0" y1="1093.0" x2="692.0" y2="1097.0" class="br" stroke="#6d28d9"/>
+<line x1="900.5" y1="1093.0" x2="900.5" y2="1097.0" class="br" stroke="#6d28d9"/>
+<line x1="692.0" y1="1097.0" x2="900.5" y2="1097.0" class="br" stroke="#6d28d9"/>
+<line x1="660.8" y1="977.0" x2="660.8" y2="973.0" class="br" stroke="#6d28d9"/>
+<line x1="763.3" y1="977.0" x2="763.3" y2="973.0" class="br" stroke="#6d28d9"/>
+<line x1="660.8" y1="973.0" x2="763.3" y2="973.0" class="br" stroke="#6d28d9"/>
+<polyline points="796.2,1097.0 796.2,1100.0 437.0,1100.0 437.0,970.0 712.0,970.0 712.0,972.0" class="fk" stroke="#6d28d9" marker-end="url(#a-reclamacion)"/>
+<circle cx="796.2" cy="1097.0" r="2.6" fill="#6d28d9"/>
+<line x1="805.0" y1="1093.0" x2="805.0" y2="1102.0" class="br" stroke="#a16207"/>
+<line x1="900.5" y1="1093.0" x2="900.5" y2="1102.0" class="br" stroke="#a16207"/>
+<line x1="805.0" y1="1102.0" x2="900.5" y2="1102.0" class="br" stroke="#a16207"/>
+<line x1="746.6" y1="829.0" x2="746.6" y2="825.0" class="br" stroke="#a16207"/>
+<line x1="651.1" y1="829.0" x2="651.1" y2="825.0" class="br" stroke="#a16207"/>
+<line x1="651.1" y1="825.0" x2="746.6" y2="825.0" class="br" stroke="#a16207"/>
+<polyline points="852.8,1102.0 852.8,1106.0 333.0,1106.0 333.0,822.0 698.9,822.0 698.9,824.0" class="fk" stroke="#a16207" marker-end="url(#a-rasgo_oculto)"/>
+<circle cx="852.8" cy="1102.0" r="2.6" fill="#a16207"/>
+<polyline points="704.1,1158.0 704.1,1168.0 281.0,1168.0 281.0,718.0 604.3,718.0 604.3,745.0" class="fk" stroke="#b91c1c" marker-end="url(#a-objeto)"/>
+<circle cx="704.1" cy="1158.0" r="2.6" fill="#b91c1c"/>
+<line x1="806.6" y1="1161.0" x2="806.6" y2="1165.0" class="br" stroke="#6d28d9"/>
+<line x1="704.1" y1="1161.0" x2="704.1" y2="1165.0" class="br" stroke="#6d28d9"/>
+<line x1="704.1" y1="1165.0" x2="806.6" y2="1165.0" class="br" stroke="#6d28d9"/>
+<line x1="660.8" y1="977.0" x2="660.8" y2="973.0" class="br" stroke="#6d28d9"/>
+<line x1="763.3" y1="977.0" x2="763.3" y2="973.0" class="br" stroke="#6d28d9"/>
+<line x1="660.8" y1="973.0" x2="763.3" y2="973.0" class="br" stroke="#6d28d9"/>
+<polyline points="755.4,1165.0 755.4,1174.0 385.0,1174.0 385.0,964.0 712.0,964.0 712.0,972.0" class="fk" stroke="#6d28d9" marker-end="url(#a-reclamacion)"/>
+<circle cx="755.4" cy="1165.0" r="2.6" fill="#6d28d9"/>
+<polyline points="954.6,1158.0 954.6,1180.0 112.0,1180.0 112.0,230.0 646.8,230.0 646.8,257.0" class="fk" stroke="#c2410c" marker-end="url(#a-funcionario)"/>
+<circle cx="954.6" cy="1158.0" r="2.6" fill="#c2410c"/>
+<polyline points="1113.1,1158.0 1113.1,1186.0 99.0,1186.0 99.0,138.0 615.6,138.0 615.6,165.0" class="fk" stroke="#1f6feb" marker-end="url(#a-persona)"/>
+<circle cx="1113.1" cy="1158.0" r="2.6" fill="#1f6feb"/>
+<polyline points="770.0,1244.0 770.0,1254.0 73.0,1254.0 73.0,132.0 615.6,132.0 615.6,165.0" class="fk" stroke="#1f6feb" marker-end="url(#a-persona)"/>
+<circle cx="770.0" cy="1244.0" r="2.6" fill="#1f6feb"/>
+<polyline points="851.5,1244.0 851.5,1260.0 138.0,1260.0 138.0,378.0 636.3,378.0 636.3,393.0" class="fk" stroke="#15803d" marker-end="url(#a-tipo_objeto)"/>
+<circle cx="851.5" cy="1244.0" r="2.6" fill="#15803d"/>
+<polyline points="926.0,1244.0 926.0,1266.0 164.0,1266.0 164.0,446.0 593.0,446.0 593.0,461.0" class="fk" stroke="#7c3aed" marker-end="url(#a-lugar)"/>
+<circle cx="926.0" cy="1244.0" r="2.6" fill="#7c3aed"/>
+<polyline points="1007.5,1244.0 1007.5,1272.0 216.0,1272.0 216.0,644.0 666.7,644.0 666.7,653.0" class="fk" stroke="#4d7c0f" marker-end="url(#a-estado_reporte)"/>
+<circle cx="1007.5" cy="1244.0" r="2.6" fill="#4d7c0f"/>
+<polyline points="654.6,1324.0 654.6,1334.0 450.0,1334.0 450.0,1204.0 678.0,1204.0 678.0,1213.0" class="fk" stroke="#0f766e" marker-end="url(#a-reporte_perdida)"/>
+<circle cx="654.6" cy="1324.0" r="2.6" fill="#0f766e"/>
+<polyline points="743.1,1324.0 743.1,1340.0 229.0,1340.0 229.0,712.0 604.3,712.0 604.3,745.0" class="fk" stroke="#b91c1c" marker-end="url(#a-objeto)"/>
+<circle cx="743.1" cy="1324.0" r="2.6" fill="#b91c1c"/>
+<polyline points="845.6,1324.0 845.6,1346.0 86.0,1346.0 86.0,224.0 646.8,224.0 646.8,257.0" class="fk" stroke="#c2410c" marker-end="url(#a-funcionario)"/>
+<circle cx="845.6" cy="1324.0" r="2.6" fill="#c2410c"/>
+<polyline points="810.1,1416.0 810.1,1426.0 190.0,1426.0 190.0,706.0 604.3,706.0 604.3,745.0" class="fk" stroke="#b91c1c" marker-end="url(#a-objeto)"/>
+<circle cx="810.1" cy="1416.0" r="2.6" fill="#b91c1c"/>
+<polyline points="944.1,1416.0 944.1,1432.0 60.0,1432.0 60.0,218.0 646.8,218.0 646.8,257.0" class="fk" stroke="#c2410c" marker-end="url(#a-funcionario)"/>
+<circle cx="944.1" cy="1416.0" r="2.6" fill="#c2410c"/>
+<polyline points="637.4,1484.0 637.4,1494.0 463.0,1494.0 463.0,1376.0 707.6,1376.0 707.6,1385.0" class="fk" stroke="#9a3412" marker-end="url(#a-disposicion_final)"/>
+<circle cx="637.4" cy="1484.0" r="2.6" fill="#9a3412"/>
+<polyline points="660.8,1546.0 660.8,1556.0 398.0,1556.0 398.0,1370.0 707.6,1370.0 707.6,1385.0" class="fk" stroke="#9a3412" marker-end="url(#a-disposicion_final)"/>
+<circle cx="660.8" cy="1546.0" r="2.6" fill="#9a3412"/>
+<polyline points="707.6,1608.0 707.6,1618.0 346.0,1618.0 346.0,1364.0 707.6,1364.0 707.6,1385.0" class="fk" stroke="#9a3412" marker-end="url(#a-disposicion_final)"/>
+<circle cx="707.6" cy="1608.0" r="2.6" fill="#9a3412"/>
+<rect x="489" y="166" width="80.6" height="30" class="head"/>
+<text x="529.3" y="181.0" class="tname" text-anchor="middle" dominant-baseline="central">PERSONA</text>
+<rect x="569.6" y="166" width="92.0" height="30" class="cell pk"/>
+<text x="615.6" y="181.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_persona</text>
+<line x1="580.6" y1="188" x2="650.6" y2="188" class="uline"/>
+<rect x="661.6" y="166" width="120.0" height="30" class="cell"/>
+<text x="721.6" y="181.0" class="tcol" text-anchor="middle" dominant-baseline="central">tipo_documento</text>
+<rect x="781.6" y="166" width="134.0" height="30" class="cell"/>
+<text x="848.6" y="181.0" class="tcol" text-anchor="middle" dominant-baseline="central">numero_documento</text>
+<rect x="915.6" y="166" width="71.0" height="30" class="cell"/>
+<text x="951.1" y="181.0" class="tcol" text-anchor="middle" dominant-baseline="central">nombres</text>
+<rect x="986.6" y="166" width="85.0" height="30" class="cell"/>
+<text x="1029.1" y="181.0" class="tcol" text-anchor="middle" dominant-baseline="central">apellidos</text>
+<rect x="1071.6" y="166" width="64.0" height="30" class="cell"/>
+<text x="1103.6" y="181.0" class="tcol" text-anchor="middle" dominant-baseline="central">correo</text>
+<rect x="1135.6" y="166" width="78.0" height="30" class="cell"/>
+<text x="1174.6" y="181.0" class="tcol" text-anchor="middle" dominant-baseline="central">telefono</text>
+<rect x="489" y="258" width="111.8" height="30" class="head"/>
+<text x="544.9" y="273.0" class="tname" text-anchor="middle" dominant-baseline="central">FUNCIONARIO</text>
+<rect x="600.8" y="258" width="92.0" height="30" class="cell pk"/>
+<text x="646.8" y="273.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_persona</text>
+<line x1="611.8" y1="280" x2="681.8" y2="280" class="uline"/>
+<text x="688.8" y="267" class="tfk" text-anchor="end">PK,FK</text>
+<rect x="692.8" y="258" width="57.0" height="30" class="cell"/>
+<text x="721.3" y="273.0" class="tcol" text-anchor="middle" dominant-baseline="central">cargo</text>
+<rect x="749.8" y="258" width="99.0" height="30" class="cell"/>
+<text x="799.3" y="273.0" class="tcol" text-anchor="middle" dominant-baseline="central">dependencia</text>
+<rect x="848.8" y="258" width="141.0" height="30" class="cell"/>
+<text x="919.3" y="273.0" class="tcol" text-anchor="middle" dominant-baseline="central">fecha_vinculacion</text>
+<rect x="989.8" y="258" width="64.0" height="30" class="cell"/>
+<text x="1021.8" y="273.0" class="tcol" text-anchor="middle" dominant-baseline="central">activo</text>
+<rect x="489" y="320" width="111.8" height="30" class="head"/>
+<text x="544.9" y="335.0" class="tname" text-anchor="middle" dominant-baseline="central">SOLICITANTE</text>
+<rect x="600.8" y="320" width="92.0" height="30" class="cell pk"/>
+<text x="646.8" y="335.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_persona</text>
+<line x1="611.8" y1="342" x2="681.8" y2="342" class="uline"/>
+<text x="688.8" y="329" class="tfk" text-anchor="end">PK,FK</text>
+<rect x="692.8" y="320" width="162.0" height="30" class="cell"/>
+<text x="773.8" y="335.0" class="tcol" text-anchor="middle" dominant-baseline="central">codigo_institucional</text>
+<rect x="854.8" y="320" width="78.0" height="30" class="cell"/>
+<text x="893.8" y="335.0" class="tcol" text-anchor="middle" dominant-baseline="central">programa</text>
+<rect x="932.8" y="320" width="71.0" height="30" class="cell"/>
+<text x="968.3" y="335.0" class="tcol" text-anchor="middle" dominant-baseline="central">vinculo</text>
+<rect x="489" y="394" width="111.8" height="30" class="head"/>
+<text x="544.9" y="409.0" class="tname" text-anchor="middle" dominant-baseline="central">TIPO_OBJETO</text>
+<rect x="600.8" y="394" width="71.0" height="30" class="cell pk"/>
+<text x="636.3" y="409.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_tipo</text>
+<line x1="611.8" y1="416" x2="660.8" y2="416" class="uline"/>
+<rect x="671.8" y="394" width="64.0" height="30" class="cell"/>
+<text x="703.8" y="409.0" class="tcol" text-anchor="middle" dominant-baseline="central">nombre</text>
+<rect x="735.8" y="394" width="176.0" height="30" class="cell"/>
+<text x="823.8" y="409.0" class="tcol" text-anchor="middle" dominant-baseline="central">plazo_disposicion_dias</text>
+<rect x="489" y="462" width="65.0" height="30" class="head"/>
+<text x="521.5" y="477.0" class="tname" text-anchor="middle" dominant-baseline="central">LUGAR</text>
+<rect x="554.0" y="462" width="78.0" height="30" class="cell pk"/>
+<text x="593.0" y="477.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_lugar</text>
+<line x1="565.0" y1="484" x2="621.0" y2="484" class="uline"/>
+<rect x="632.0" y="462" width="64.0" height="30" class="cell"/>
+<text x="664.0" y="477.0" class="tcol" text-anchor="middle" dominant-baseline="central">nombre</text>
+<rect x="696.0" y="462" width="78.0" height="30" class="cell"/>
+<text x="735.0" y="477.0" class="tcol" text-anchor="middle" dominant-baseline="central">edificio</text>
+<rect x="489" y="530" width="127.4" height="30" class="head"/>
+<text x="552.7" y="545.0" class="tname" text-anchor="middle" dominant-baseline="central">ESTADO_OBJETO</text>
+<rect x="616.4" y="530" width="85.0" height="30" class="cell pk"/>
+<text x="658.9" y="545.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_estado</text>
+<line x1="627.4" y1="552" x2="690.4" y2="552" class="uline"/>
+<rect x="701.4" y="530" width="64.0" height="30" class="cell"/>
+<text x="733.4" y="545.0" class="tcol" text-anchor="middle" dominant-baseline="central">codigo</text>
+<rect x="765.4" y="530" width="99.0" height="30" class="cell"/>
+<text x="814.9" y="545.0" class="tcol" text-anchor="middle" dominant-baseline="central">descripcion</text>
+<rect x="489" y="592" width="166.4" height="30" class="head"/>
+<text x="572.2" y="607.0" class="tname" text-anchor="middle" dominant-baseline="central">ESTADO_RECLAMACION</text>
+<rect x="655.4" y="592" width="85.0" height="30" class="cell pk"/>
+<text x="697.9" y="607.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_estado</text>
+<line x1="666.4" y1="614" x2="729.4" y2="614" class="uline"/>
+<rect x="740.4" y="592" width="64.0" height="30" class="cell"/>
+<text x="772.4" y="607.0" class="tcol" text-anchor="middle" dominant-baseline="central">codigo</text>
+<rect x="804.4" y="592" width="99.0" height="30" class="cell"/>
+<text x="853.9" y="607.0" class="tcol" text-anchor="middle" dominant-baseline="central">descripcion</text>
+<rect x="489" y="654" width="135.2" height="30" class="head"/>
+<text x="556.6" y="669.0" class="tname" text-anchor="middle" dominant-baseline="central">ESTADO_REPORTE</text>
+<rect x="624.2" y="654" width="85.0" height="30" class="cell pk"/>
+<text x="666.7" y="669.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_estado</text>
+<line x1="635.2" y1="676" x2="698.2" y2="676" class="uline"/>
+<rect x="709.2" y="654" width="64.0" height="30" class="cell"/>
+<text x="741.2" y="669.0" class="tcol" text-anchor="middle" dominant-baseline="central">codigo</text>
+<rect x="773.2" y="654" width="99.0" height="30" class="cell"/>
+<text x="822.7" y="669.0" class="tcol" text-anchor="middle" dominant-baseline="central">descripcion</text>
+<rect x="489" y="746" width="72.8" height="30" class="head"/>
+<text x="525.4" y="761.0" class="tname" text-anchor="middle" dominant-baseline="central">OBJETO</text>
+<rect x="561.8" y="746" width="85.0" height="30" class="cell pk"/>
+<text x="604.3" y="761.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_objeto</text>
+<line x1="572.8" y1="768" x2="635.8" y2="768" class="uline"/>
+<rect x="646.8" y="746" width="71.0" height="30" class="cell"/>
+<text x="682.3" y="761.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_tipo</text>
+<text x="713.8" y="755" class="tfk" text-anchor="end">FK</text>
+<rect x="717.8" y="746" width="78.0" height="30" class="cell"/>
+<text x="756.8" y="761.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_lugar</text>
+<text x="791.8" y="755" class="tfk" text-anchor="end">FK</text>
+<rect x="795.8" y="746" width="85.0" height="30" class="cell"/>
+<text x="838.3" y="761.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_estado</text>
+<text x="876.8" y="755" class="tfk" text-anchor="end">FK</text>
+<rect x="880.8" y="746" width="183.0" height="30" class="cell"/>
+<text x="972.3" y="761.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_funcionario_registro</text>
+<text x="1059.8" y="755" class="tfk" text-anchor="end">FK</text>
+<rect x="1063.8" y="746" width="155.0" height="30" class="cell"/>
+<text x="1141.3" y="761.0" class="tcol" text-anchor="middle" dominant-baseline="central">descripcion_publica</text>
+<rect x="1218.8" y="746" width="155.0" height="30" class="cell"/>
+<text x="1296.3" y="761.0" class="tcol" text-anchor="middle" dominant-baseline="central">descripcion_interna</text>
+<rect x="1373.8" y="746" width="120.0" height="30" class="cell"/>
+<text x="1433.8" y="761.0" class="tcol" text-anchor="middle" dominant-baseline="central">fecha_hallazgo</text>
+<rect x="1493.8" y="746" width="120.0" height="30" class="cell"/>
+<text x="1553.8" y="761.0" class="tcol" text-anchor="middle" dominant-baseline="central">fecha_registro</text>
+<rect x="1613.8" y="746" width="78.0" height="30" class="cell"/>
+<text x="1652.8" y="761.0" class="tcol" text-anchor="middle" dominant-baseline="central">foto_url</text>
+<rect x="1691.8" y="746" width="113.0" height="30" class="cell"/>
+<text x="1748.3" y="761.0" class="tcol" text-anchor="middle" dominant-baseline="central">observaciones</text>
+<rect x="489" y="832" width="119.6" height="30" class="head"/>
+<text x="548.8" y="847.0" class="tname" text-anchor="middle" dominant-baseline="central">RASGO_OCULTO</text>
+<rect x="608.6" y="832" width="85.0" height="30" class="cell pk"/>
+<text x="651.1" y="847.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_objeto</text>
+<line x1="619.6" y1="854" x2="682.6" y2="854" class="uline"/>
+<text x="689.6" y="841" class="tfk" text-anchor="end">PK,FK</text>
+<rect x="693.6" y="832" width="106.0" height="30" class="cell pk"/>
+<text x="746.6" y="847.0" class="tcol" text-anchor="middle" dominant-baseline="central">numero_rasgo</text>
+<line x1="704.6" y1="854" x2="788.6" y2="854" class="uline"/>
+<rect x="799.6" y="832" width="78.0" height="30" class="cell"/>
+<text x="838.6" y="847.0" class="tcol" text-anchor="middle" dominant-baseline="central">pregunta</text>
+<rect x="877.6" y="832" width="141.0" height="30" class="cell"/>
+<text x="948.1" y="847.0" class="tcol" text-anchor="middle" dominant-baseline="central">respuesta_secreta</text>
+<rect x="489" y="894" width="150.8" height="30" class="head"/>
+<text x="564.4" y="909.0" class="tname" text-anchor="middle" dominant-baseline="central">HISTORIAL_ESTADO</text>
+<rect x="639.8" y="894" width="85.0" height="30" class="cell pk"/>
+<text x="682.3" y="909.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_objeto</text>
+<line x1="650.8" y1="916" x2="713.8" y2="916" class="uline"/>
+<text x="720.8" y="903" class="tfk" text-anchor="end">PK,FK</text>
+<rect x="724.8" y="894" width="134.0" height="30" class="cell pk"/>
+<text x="791.8" y="909.0" class="tcol" text-anchor="middle" dominant-baseline="central">numero_secuencia</text>
+<line x1="735.8" y1="916" x2="847.8" y2="916" class="uline"/>
+<rect x="858.8" y="894" width="85.0" height="30" class="cell"/>
+<text x="901.3" y="909.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_estado</text>
+<text x="939.8" y="903" class="tfk" text-anchor="end">FK</text>
+<rect x="943.8" y="894" width="120.0" height="30" class="cell"/>
+<text x="1003.8" y="909.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_funcionario</text>
+<text x="1059.8" y="903" class="tfk" text-anchor="end">FK</text>
+<rect x="1063.8" y="894" width="106.0" height="30" class="cell"/>
+<text x="1116.8" y="909.0" class="tcol" text-anchor="middle" dominant-baseline="central">fecha_cambio</text>
+<rect x="1169.8" y="894" width="64.0" height="30" class="cell"/>
+<text x="1201.8" y="909.0" class="tcol" text-anchor="middle" dominant-baseline="central">motivo</text>
+<rect x="489" y="980" width="111.8" height="30" class="head"/>
+<text x="544.9" y="995.0" class="tname" text-anchor="middle" dominant-baseline="central">RECLAMACION</text>
+<rect x="600.8" y="980" width="120.0" height="30" class="cell pk"/>
+<text x="660.8" y="995.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_reclamacion</text>
+<line x1="611.8" y1="1002" x2="709.8" y2="1002" class="uline"/>
+<rect x="720.8" y="980" width="85.0" height="30" class="cell"/>
+<text x="763.3" y="995.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_objeto</text>
+<text x="801.8" y="989" class="tfk" text-anchor="end">FK</text>
+<rect x="805.8" y="980" width="92.0" height="30" class="cell"/>
+<text x="851.8" y="995.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_persona</text>
+<text x="893.8" y="989" class="tfk" text-anchor="end">FK</text>
+<rect x="897.8" y="980" width="85.0" height="30" class="cell"/>
+<text x="940.3" y="995.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_estado</text>
+<text x="978.8" y="989" class="tfk" text-anchor="end">FK</text>
+<rect x="982.8" y="980" width="183.0" height="30" class="cell"/>
+<text x="1074.3" y="995.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_funcionario_verifica</text>
+<text x="1161.8" y="989" class="tfk" text-anchor="end">FK</text>
+<rect x="1165.8" y="980" width="127.0" height="30" class="cell"/>
+<text x="1229.3" y="995.0" class="tcol" text-anchor="middle" dominant-baseline="central">fecha_solicitud</text>
+<rect x="1292.8" y="980" width="190.0" height="30" class="cell"/>
+<text x="1387.8" y="995.0" class="tcol" text-anchor="middle" dominant-baseline="central">informacion_verificacion</text>
+<rect x="1482.8" y="980" width="113.0" height="30" class="cell"/>
+<text x="1539.3" y="995.0" class="tcol" text-anchor="middle" dominant-baseline="central">observaciones</text>
+<rect x="1595.8" y="980" width="134.0" height="30" class="cell"/>
+<text x="1662.8" y="995.0" class="tcol" text-anchor="middle" dominant-baseline="central">fecha_resolucion</text>
+<rect x="1729.8" y="980" width="134.0" height="30" class="cell"/>
+<text x="1796.8" y="995.0" class="tcol" text-anchor="middle" dominant-baseline="central">aprobada_objeto*</text>
+<rect x="489" y="1060" width="143.0" height="30" class="head"/>
+<text x="560.5" y="1075.0" class="tname" text-anchor="middle" dominant-baseline="central">RESPUESTA_RASGO</text>
+<rect x="632.0" y="1060" width="120.0" height="30" class="cell pk"/>
+<text x="692.0" y="1075.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_reclamacion</text>
+<line x1="643.0" y1="1082" x2="741.0" y2="1082" class="uline"/>
+<text x="748.0" y="1069" class="tfk" text-anchor="end">PK,FK</text>
+<rect x="752.0" y="1060" width="106.0" height="30" class="cell pk"/>
+<text x="805.0" y="1075.0" class="tcol" text-anchor="middle" dominant-baseline="central">numero_rasgo</text>
+<line x1="763.0" y1="1082" x2="847.0" y2="1082" class="uline"/>
+<text x="854.0" y="1069" class="tfk" text-anchor="end">PK,FK</text>
+<rect x="858.0" y="1060" width="85.0" height="30" class="cell"/>
+<text x="900.5" y="1075.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_objeto</text>
+<text x="939.0" y="1069" class="tfk" text-anchor="end">FK</text>
+<rect x="943.0" y="1060" width="120.0" height="30" class="cell"/>
+<text x="1003.0" y="1075.0" class="tcol" text-anchor="middle" dominant-baseline="central">respuesta_dada</text>
+<rect x="1063.0" y="1060" width="78.0" height="30" class="cell"/>
+<text x="1102.0" y="1075.0" class="tcol" text-anchor="middle" dominant-baseline="central">coincide</text>
+<rect x="489" y="1128" width="80.6" height="30" class="head"/>
+<text x="529.3" y="1143.0" class="tname" text-anchor="middle" dominant-baseline="central">ENTREGA</text>
+<rect x="569.6" y="1128" width="92.0" height="30" class="cell pk"/>
+<text x="615.6" y="1143.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_entrega</text>
+<line x1="580.6" y1="1150" x2="650.6" y2="1150" class="uline"/>
+<rect x="661.6" y="1128" width="85.0" height="30" class="cell"/>
+<text x="704.1" y="1143.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_objeto</text>
+<text x="742.6" y="1137" class="tfk" text-anchor="end">FK</text>
+<rect x="746.6" y="1128" width="120.0" height="30" class="cell"/>
+<text x="806.6" y="1143.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_reclamacion</text>
+<text x="862.6" y="1137" class="tfk" text-anchor="end">FK</text>
+<rect x="866.6" y="1128" width="176.0" height="30" class="cell"/>
+<text x="954.6" y="1143.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_funcionario_entrega</text>
+<text x="1038.6" y="1137" class="tfk" text-anchor="end">FK</text>
+<rect x="1042.6" y="1128" width="141.0" height="30" class="cell"/>
+<text x="1113.1" y="1143.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_persona_recibe</text>
+<text x="1179.6" y="1137" class="tfk" text-anchor="end">FK</text>
+<rect x="1183.6" y="1128" width="113.0" height="30" class="cell"/>
+<text x="1240.1" y="1143.0" class="tcol" text-anchor="middle" dominant-baseline="central">fecha_entrega</text>
+<rect x="1296.6" y="1128" width="113.0" height="30" class="cell"/>
+<text x="1353.1" y="1143.0" class="tcol" text-anchor="middle" dominant-baseline="central">observaciones</text>
+<rect x="489" y="1214" width="143.0" height="30" class="head"/>
+<text x="560.5" y="1229.0" class="tname" text-anchor="middle" dominant-baseline="central">REPORTE_PERDIDA</text>
+<rect x="632.0" y="1214" width="92.0" height="30" class="cell pk"/>
+<text x="678.0" y="1229.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_reporte</text>
+<line x1="643.0" y1="1236" x2="713.0" y2="1236" class="uline"/>
+<rect x="724.0" y="1214" width="92.0" height="30" class="cell"/>
+<text x="770.0" y="1229.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_persona</text>
+<text x="812.0" y="1223" class="tfk" text-anchor="end">FK</text>
+<rect x="816.0" y="1214" width="71.0" height="30" class="cell"/>
+<text x="851.5" y="1229.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_tipo</text>
+<text x="883.0" y="1223" class="tfk" text-anchor="end">FK</text>
+<rect x="887.0" y="1214" width="78.0" height="30" class="cell"/>
+<text x="926.0" y="1229.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_lugar</text>
+<text x="961.0" y="1223" class="tfk" text-anchor="end">FK</text>
+<rect x="965.0" y="1214" width="85.0" height="30" class="cell"/>
+<text x="1007.5" y="1229.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_estado</text>
+<text x="1046.0" y="1223" class="tfk" text-anchor="end">FK</text>
+<rect x="1050.0" y="1214" width="99.0" height="30" class="cell"/>
+<text x="1099.5" y="1229.0" class="tcol" text-anchor="middle" dominant-baseline="central">descripcion</text>
+<rect x="1149.0" y="1214" width="113.0" height="30" class="cell"/>
+<text x="1205.5" y="1229.0" class="tcol" text-anchor="middle" dominant-baseline="central">fecha_perdida</text>
+<rect x="1262.0" y="1214" width="113.0" height="30" class="cell"/>
+<text x="1318.5" y="1229.0" class="tcol" text-anchor="middle" dominant-baseline="central">fecha_reporte</text>
+<rect x="489" y="1294" width="119.6" height="30" class="head"/>
+<text x="548.8" y="1309.0" class="tname" text-anchor="middle" dominant-baseline="central">COINCIDENCIA</text>
+<rect x="608.6" y="1294" width="92.0" height="30" class="cell pk"/>
+<text x="654.6" y="1309.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_reporte</text>
+<line x1="619.6" y1="1316" x2="689.6" y2="1316" class="uline"/>
+<text x="696.6" y="1303" class="tfk" text-anchor="end">PK,FK</text>
+<rect x="700.6" y="1294" width="85.0" height="30" class="cell pk"/>
+<text x="743.1" y="1309.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_objeto</text>
+<line x1="711.6" y1="1316" x2="774.6" y2="1316" class="uline"/>
+<text x="781.6" y="1303" class="tfk" text-anchor="end">PK,FK</text>
+<rect x="785.6" y="1294" width="120.0" height="30" class="cell"/>
+<text x="845.6" y="1309.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_funcionario</text>
+<text x="901.6" y="1303" class="tfk" text-anchor="end">FK</text>
+<rect x="905.6" y="1294" width="99.0" height="30" class="cell"/>
+<text x="955.1" y="1309.0" class="tcol" text-anchor="middle" dominant-baseline="central">fecha_cruce</text>
+<rect x="1004.6" y="1294" width="85.0" height="30" class="cell"/>
+<text x="1047.1" y="1309.0" class="tcol" text-anchor="middle" dominant-baseline="central">resultado</text>
+<rect x="1089.6" y="1294" width="113.0" height="30" class="cell"/>
+<text x="1146.1" y="1309.0" class="tcol" text-anchor="middle" dominant-baseline="central">observaciones</text>
+<rect x="489" y="1386" width="158.6" height="30" class="head"/>
+<text x="568.3" y="1401.0" class="tname" text-anchor="middle" dominant-baseline="central">DISPOSICION_FINAL</text>
+<rect x="647.6" y="1386" width="120.0" height="30" class="cell pk"/>
+<text x="707.6" y="1401.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_disposicion</text>
+<line x1="658.6" y1="1408" x2="756.6" y2="1408" class="uline"/>
+<rect x="767.6" y="1386" width="85.0" height="30" class="cell"/>
+<text x="810.1" y="1401.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_objeto</text>
+<text x="848.6" y="1395" class="tfk" text-anchor="end">FK</text>
+<rect x="852.6" y="1386" width="183.0" height="30" class="cell"/>
+<text x="944.1" y="1401.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_funcionario_autoriza</text>
+<text x="1031.6" y="1395" class="tfk" text-anchor="end">FK</text>
+<rect x="1035.6" y="1386" width="134.0" height="30" class="cell"/>
+<text x="1102.6" y="1401.0" class="tcol" text-anchor="middle" dominant-baseline="central">tipo_disposicion</text>
+<rect x="1169.6" y="1386" width="141.0" height="30" class="cell"/>
+<text x="1240.1" y="1401.0" class="tcol" text-anchor="middle" dominant-baseline="central">fecha_disposicion</text>
+<rect x="1310.6" y="1386" width="113.0" height="30" class="cell"/>
+<text x="1367.1" y="1401.0" class="tcol" text-anchor="middle" dominant-baseline="central">observaciones</text>
+<rect x="489" y="1454" width="88.4" height="30" class="head"/>
+<text x="533.2" y="1469.0" class="tname" text-anchor="middle" dominant-baseline="central">DONACION</text>
+<rect x="577.4" y="1454" width="120.0" height="30" class="cell pk"/>
+<text x="637.4" y="1469.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_disposicion</text>
+<line x1="588.4" y1="1476" x2="686.4" y2="1476" class="uline"/>
+<text x="693.4" y="1463" class="tfk" text-anchor="end">PK,FK</text>
+<rect x="697.4" y="1454" width="162.0" height="30" class="cell"/>
+<text x="778.4" y="1469.0" class="tcol" text-anchor="middle" dominant-baseline="central">entidad_beneficiaria</text>
+<rect x="859.4" y="1454" width="134.0" height="30" class="cell"/>
+<text x="926.4" y="1469.0" class="tcol" text-anchor="middle" dominant-baseline="central">nit_beneficiaria</text>
+<rect x="489" y="1516" width="111.8" height="30" class="head"/>
+<text x="544.9" y="1531.0" class="tname" text-anchor="middle" dominant-baseline="central">DESTRUCCION</text>
+<rect x="600.8" y="1516" width="120.0" height="30" class="cell pk"/>
+<text x="660.8" y="1531.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_disposicion</text>
+<line x1="611.8" y1="1538" x2="709.8" y2="1538" class="uline"/>
+<text x="716.8" y="1525" class="tfk" text-anchor="end">PK,FK</text>
+<rect x="720.8" y="1516" width="64.0" height="30" class="cell"/>
+<text x="752.8" y="1531.0" class="tcol" text-anchor="middle" dominant-baseline="central">metodo</text>
+<rect x="784.8" y="1516" width="99.0" height="30" class="cell"/>
+<text x="834.3" y="1531.0" class="tcol" text-anchor="middle" dominant-baseline="central">numero_acta</text>
+<rect x="489" y="1578" width="158.6" height="30" class="head"/>
+<text x="568.3" y="1593.0" class="tname" text-anchor="middle" dominant-baseline="central">ENTREGA_AUTORIDAD</text>
+<rect x="647.6" y="1578" width="120.0" height="30" class="cell pk"/>
+<text x="707.6" y="1593.0" class="tcol" text-anchor="middle" dominant-baseline="central">id_disposicion</text>
+<line x1="658.6" y1="1600" x2="756.6" y2="1600" class="uline"/>
+<text x="763.6" y="1587" class="tfk" text-anchor="end">PK,FK</text>
+<rect x="767.6" y="1578" width="85.0" height="30" class="cell"/>
+<text x="810.1" y="1593.0" class="tcol" text-anchor="middle" dominant-baseline="central">autoridad</text>
+<rect x="852.6" y="1578" width="113.0" height="30" class="cell"/>
+<text x="909.1" y="1593.0" class="tcol" text-anchor="middle" dominant-baseline="central">numero_oficio</text>
+</svg>
